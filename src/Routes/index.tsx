@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout/AuthLayout";
 import UserHome from "../features/User/UserHome/UserHome";
 import Login from "../features/Auth/Login/Login";
@@ -44,6 +44,8 @@ export const router = createBrowserRouter([
         path:"/admin",
         element:<MasterLayout/>,
         children:[
+            {index:true,element:<Navigate to="Home" replace/>},
+            // {index:true,element:<Home/>},
             {path:"home",element:<Home/>},
             {path:"users",element:<Users />},
             {path:"rooms",element:<Rooms/>},
