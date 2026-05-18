@@ -1,7 +1,12 @@
+import { Navigate, Outlet } from "react-router-dom"
 
+export default function ProtectedRoute({children}:{children ?: React.ReactNode}) {
+  const token = localStorage.getItem("token")
 
-export default function ProtectedRoute() {
-  return (
-    <div>ProtectedRoute</div>
-  )
+  if(!token){
+    return <Navigate to={"/auth/login"} replace/>
+  }else{
+    return children ? <>{children}</> : <Outlet/> 
+  }
+  
 }

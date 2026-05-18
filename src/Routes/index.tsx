@@ -20,6 +20,7 @@ import ExplorePage from "../Pages/ExplorePage/ExplorePage";
 import FavoritePage from "../Pages/FavoritePage/FavoritePage";
 import Profile from "../features/User/Ui/Profile/Profile";
 import NotFound from "../Common/Components/NotFound";
+import ProtectedRoute from "../Common/Components/ProtectedRoute";
  
 export const router = createBrowserRouter([
     {
@@ -42,7 +43,7 @@ export const router = createBrowserRouter([
     },
     {
         path:"/admin",
-        element:<MasterLayout/>,
+        element:<ProtectedRoute><MasterLayout/></ProtectedRoute>,
         children:[
             {index:true,element:<Navigate to="Home" replace/>},
             // {index:true,element:<Home/>},
@@ -60,11 +61,17 @@ export const router = createBrowserRouter([
         path:"/user",
         element:<UserMasterLayout/>,
         children:[
+            {index: true,element:<UserHome/>},
             {path:"home",element:<UserHome/>},
-            {path:"explore",element:<ExplorePage/>},
-            {path:"favs",element:<FavoritePage/>},
-            {path:"booking-details/:bookingId",element:<AddNewAds/>},
-            {path:"profile",element:<Profile/>}, 
+            {
+                element:<ProtectedRoute/>,
+                children:[
+                    {path:"explore",element:<ExplorePage/>},
+                    {path:"favs",element:<FavoritePage/>},
+                    {path:"booking-details/:bookingId",element:<AddNewAds/>},
+                    {path:"profile",element:<Profile/>}
+                ]
+            } 
         ]
     },
     {  path:"*",element: <NotFound/> }
